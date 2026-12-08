@@ -22,16 +22,12 @@
 ## Запуск
 
 Каждый сервис запускается отдельно.
-
 ToDo Service:
-
 cd todo_app
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 
-
 Short URL Service:
-
 cd shorturl_app
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8001
@@ -42,4 +38,21 @@ uvicorn main:app --reload --port 8001
 - http://127.0.0.1:8000/docs
 - http://127.0.0.1:8001/docs
 
-Для запуска в Docker подготовлены отдельные Dockerfile. 
+Запуск через Docker
+Для каждого сервиса подготовлен отдельный Dockerfile.
+Сборка образов:
+sudo docker build -t todo-service:1.0 ./todo_app
+sudo docker build -t shorturl_service:1.0 ./shorturl_app
+
+Запуск контейнеров:
+ToDo Service:
+sudo docker run -d --name todo-container -p 8000:80 -v todo_data:/app/data todo-service:1.0
+
+Short URL Service:
+sudo docker run -d --name shorturl-container -p 8001:80 -v shorturl_data:/app/data shorturl_service:1.0
+
+Для хранения данных используются Docker volumes todo_data и shorturl_data. Данные сохраняются при перезапуске контейнеров.
+Docker Hub
+Образы опубликованы в Docker Hub:
+·	ToDo Service
+·	Short URL Service
